@@ -74,6 +74,13 @@ class CliTests(TempRepoCase):
         self.assertEqual(code, 1)
         self.assertIn("leak.txt:1:1: possible secret (aws-access-key-id)", out)
 
+    def test_scan_outside_repository_is_input_error(self):
+        for pattern in ["../elsewhere", "/etc"]:
+            with self.subTest(pattern=pattern):
+                code, _, err = self.run_cli("scan", pattern)
+                self.assertEqual(code, 3)
+                self.assertIn("error:", err)
+
     def test_scan_directory_argument_is_recursive(self):
         self.write("nested/deeper/leak.txt", "AKIA" + "ABCDEFGHIJKLMNOP")
         code, out, _ = self.run_cli("scan", "nested")

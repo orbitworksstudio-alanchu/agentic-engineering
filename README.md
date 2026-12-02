@@ -123,10 +123,10 @@ commands on Python 3.10–3.13 for every push.
 
 | Check | Result |
 |---|---|
-| Harness unit tests | 83 tests, all passing |
+| Harness unit tests | 84 tests, all passing |
 | Example acceptance tests | 18 tests, all passing |
 | Demo | 6/6 scenarios produced their expected verdicts |
-| Self-check (`contracts/C-000-repository-self-check.json`) | 8/8 criteria passed (scope check not applicable before the first commit) |
+| Self-check (`contracts/C-000-repository-self-check.json`) | Verdict PASS: 8/8 criteria, scope and contract integrity checked against the previous commit |
 | Secret scan of the repository | 0 findings |
 
 ## Limitations

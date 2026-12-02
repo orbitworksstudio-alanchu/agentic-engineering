@@ -17,6 +17,7 @@ from typing import List, Optional
 
 from . import __version__, secrets
 from .contract import ContractError, parse
+from .paths import PathError
 from .handoff import NotesError, load_notes, render_handoff, render_review, validate_notes
 from .scope import GitError, changed_files, check_scope
 from .verify import VerifyError, load_contract_for_session, render_markdown, verify
@@ -186,6 +187,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         for problem in exc.problems:
             print(f"  - {problem}", file=sys.stderr)
         return EXIT_ERROR
-    except (GitError, VerifyError, NotesError, FileNotFoundError) as exc:
+    except (GitError, VerifyError, NotesError, PathError, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_ERROR
