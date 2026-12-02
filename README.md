@@ -118,7 +118,7 @@ docs/                      architecture, workflow, provenance, sample output
 
 ## Evidence at publication
 
-Results from runs on 2026-12-01 (Python 3.9.6, macOS). CI re-runs the same
+Results from runs on 2026-12-02 UTC (Python 3.9.6, macOS). CI re-runs the same
 commands on Python 3.10–3.13 for every push.
 
 | Check | Result |
@@ -151,10 +151,11 @@ revision history, and a mode that runs verification inside a container.
 ## How this was built
 
 This repository was built through AI-assisted engineering. Alan Chu set the
-direction, requirements and boundaries and reviewed the result before
-publication; the implementation, tests and documentation were written by
-Claude Code, an AI coding agent. Details are in
-[docs/provenance.md](docs/provenance.md).
+direction, requirements and boundaries and decided on publication; the design,
+implementation, tests and documentation were written by Claude Code, an AI
+coding agent. Alan has not yet reviewed the implementation line by line; the
+evidence for its behaviour is the test suite, CI and the self-check. Details
+are in [docs/provenance.md](docs/provenance.md).
 
 ## License
 
