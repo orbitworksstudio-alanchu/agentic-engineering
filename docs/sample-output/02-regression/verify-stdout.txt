@@ -1,0 +1,10 @@
+AC-1   PASS   Valid SemVer 2.0.0 strings parse into typed components and round-trip to the same text
+AC-2   PASS   Invalid input (leading zeros, missing parts, empty identifiers, non-ASCII digits, non-strings) raises ValueError
+AC-3   FAIL   Precedence follows SemVer section 11, including numeric pre-release identifiers
+AC-4   PASS   Build metadata is ignored for precedence but kept for equality; sorting is stable
+AC-5   PASS   CLI compare/sort print results; invalid input and bad usage exit 2 with a message on stderr
+AC-6   PASS   The implementation imports only approved standard-library modules
+AC-7   PASS   No credentials or secrets are present in the example
+scope  PASS
+verdict FAIL
+evidence written to <out>/02-regression/evidence.json and evidence.md

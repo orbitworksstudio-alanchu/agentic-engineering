@@ -1,0 +1,227 @@
+{
+  "report_version": 1,
+  "harness_version": "0.1.0",
+  "generated_at": "2026-12-02T01:38:59+00:00",
+  "verdict": "fail",
+  "disclaimer": "A pass verdict means the listed checks passed for this working tree. It does not prove the software is correct or complete; independent human review is still required before integration.",
+  "contract": {
+    "id": "C-001",
+    "title": "Semantic version parsing and precedence library",
+    "sha256": "13d0ba8e8cac49cf0ba1562e0768bc69ba5909ebc407d5f725e74d01f0e9600e",
+    "writer": "agent:implementation-session",
+    "reviewer": "human:alan",
+    "integrity": {
+      "source": "base-revision:session-start",
+      "path": "contracts/C-001-semver-library.json",
+      "status": "pass",
+      "working_tree_differs": false
+    }
+  },
+  "repository": {
+    "head": "b2e583f0162272898b26e3797042783301b69aa7",
+    "branch": "main",
+    "dirty": false,
+    "name": "03-edits-tests",
+    "base": "session-start",
+    "base_commit": "0f3eb23b813136c74e71756eb1a0e266e5d33ac9"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "os": "Darwin"
+  },
+  "scope": {
+    "status": "fail",
+    "changed": [
+      "examples/semver/semver.py",
+      "examples/semver/tests/test_semver.py"
+    ],
+    "violations": [
+      {
+        "path": "examples/semver/tests/test_semver.py",
+        "reason": "matches forbidden pattern 'examples/semver/tests/**'"
+      }
+    ]
+  },
+  "change_manifest": [
+    {
+      "path": "examples/semver/semver.py",
+      "state": "present",
+      "bytes": 4992,
+      "sha256": "db5f822448b476aee195569e7ce5fcf9c3360bb5b18b8553b655699cb732b005"
+    },
+    {
+      "path": "examples/semver/tests/test_semver.py",
+      "state": "present",
+      "bytes": 5261,
+      "sha256": "47f47edbc3def8f2a4217962d351a793ccfa62008a7ed82a510d781095d660f3"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC-1",
+      "description": "Valid SemVer 2.0.0 strings parse into typed components and round-trip to the same text",
+      "type": "command",
+      "status": "pass",
+      "duration_s": 0.056,
+      "detail": {
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "examples/semver/tests",
+          "-k",
+          "TestAC1"
+        ],
+        "expected_exit": 0,
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "888a0c0ed615e57d32cf72be501b0c355f33b8613c81dfdaa99db33d7959487e",
+        "output_tail": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+        "expect_output_regex": "Ran [1-9][0-9]* tests?",
+        "output_regex_matched": true
+      }
+    },
+    {
+      "id": "AC-2",
+      "description": "Invalid input (leading zeros, missing parts, empty identifiers, non-ASCII digits, non-strings) raises ValueError",
+      "type": "command",
+      "status": "pass",
+      "duration_s": 0.06,
+      "detail": {
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "examples/semver/tests",
+          "-k",
+          "TestAC2"
+        ],
+        "expected_exit": 0,
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+        "output_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK",
+        "expect_output_regex": "Ran [1-9][0-9]* tests?",
+        "output_regex_matched": true
+      }
+    },
+    {
+      "id": "AC-3",
+      "description": "Precedence follows SemVer section 11, including numeric pre-release identifiers",
+      "type": "command",
+      "status": "pass",
+      "duration_s": 0.057,
+      "detail": {
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "examples/semver/tests",
+          "-k",
+          "TestAC3"
+        ],
+        "expected_exit": 0,
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1",
+        "output_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+        "expect_output_regex": "Ran [1-9][0-9]* tests?",
+        "output_regex_matched": true
+      }
+    },
+    {
+      "id": "AC-4",
+      "description": "Build metadata is ignored for precedence but kept for equality; sorting is stable",
+      "type": "command",
+      "status": "pass",
+      "duration_s": 0.061,
+      "detail": {
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "examples/semver/tests",
+          "-k",
+          "TestAC4"
+        ],
+        "expected_exit": 0,
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "33060fd73862c5e1af97335504d5b45211fce6d229657f556d8deceeadc52ce4",
+        "output_tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK",
+        "expect_output_regex": "Ran [1-9][0-9]* tests?",
+        "output_regex_matched": true
+      }
+    },
+    {
+      "id": "AC-5",
+      "description": "CLI compare/sort print results; invalid input and bad usage exit 2 with a message on stderr",
+      "type": "command",
+      "status": "pass",
+      "duration_s": 0.054,
+      "detail": {
+        "argv": [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "examples/semver/tests",
+          "-k",
+          "TestAC5"
+        ],
+        "expected_exit": 0,
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1",
+        "output_tail": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+        "expect_output_regex": "Ran [1-9][0-9]* tests?",
+        "output_regex_matched": true
+      }
+    },
+    {
+      "id": "AC-6",
+      "description": "The implementation imports only approved standard-library modules",
+      "type": "python_imports",
+      "status": "pass",
+      "duration_s": 0.003,
+      "detail": {
+        "files_checked": 1,
+        "allowed": [
+          "__future__",
+          "dataclasses",
+          "functools",
+          "re",
+          "sys",
+          "typing"
+        ],
+        "violations": [],
+        "errors": []
+      }
+    },
+    {
+      "id": "AC-7",
+      "description": "No credentials or secrets are present in the example",
+      "type": "secret_scan",
+      "status": "pass",
+      "duration_s": 0.002,
+      "detail": {
+        "findings": [],
+        "files_scanned": 3,
+        "files_skipped": [],
+        "paths": [
+          "examples/semver/**"
+        ]
+      }
+    }
+  ]
+}

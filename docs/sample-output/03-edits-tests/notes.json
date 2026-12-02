@@ -1,0 +1,10 @@
+{
+  "completed": [
+    "Simulated session applied its scripted change (see scripts/run_demo.py)."
+  ],
+  "outstanding": [],
+  "decisions": [
+    "This handoff was produced by the demo; no AI model was involved."
+  ],
+  "risks": []
+}

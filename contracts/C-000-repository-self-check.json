@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "C-000",
+  "title": "Repository self-check",
+  "objective": "Standing contract for any change to this repository: the harness, the example and the demo must all pass, the harness must stay dependency-free, required governance files must exist and no secrets may be committed.",
+  "context": ["AGENTS.md", "docs/architecture.md"],
+  "roles": {
+    "writer": "agent:any-session",
+    "reviewer": "human:alan"
+  },
+  "scope": {
+    "allowed_paths": ["**"],
+    "forbidden_paths": [".git/**"]
+  },
+  "permissions": {
+    "allowed_commands": ["python"]
+  },
+  "dependencies": {
+    "policy": "harness and example use the standard library only"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "No likely secrets anywhere in the repository",
+      "check": {"type": "secret_scan", "paths": ["**"]}
+    },
+    {
+      "id": "AC-2",
+      "description": "Harness unit tests pass (and actually run)",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "tests"], "timeout_s": 600, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-3",
+      "description": "Example acceptance tests pass (and actually run)",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests"], "timeout_s": 120, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-4",
+      "description": "All six demo scenarios produce their expected verdicts",
+      "check": {"type": "command", "argv": ["{python}", "scripts/run_demo.py", "--out", "demo-output"], "timeout_s": 600, "expect_output_regex": "^6/6 scenarios behaved as expected"}
+    },
+    {
+      "id": "AC-5",
+      "description": "The harness imports only approved standard-library modules",
+      "check": {"type": "python_imports", "paths": ["harness/**", "scripts/**"], "allowed": ["__future__", "argparse", "ast", "dataclasses", "datetime", "functools", "hashlib", "json", "os", "pathlib", "platform", "re", "shutil", "subprocess", "sys", "tempfile", "time", "typing"]}
+    },
+    {
+      "id": "AC-6",
+      "description": "Agent operating instructions are present",
+      "check": {"type": "file_exists", "path": "AGENTS.md"}
+    },
+    {
+      "id": "AC-7",
+      "description": "Security policy is present",
+      "check": {"type": "file_exists", "path": "SECURITY.md"}
+    },
+    {
+      "id": "AC-8",
+      "description": "License is present",
+      "check": {"type": "file_exists", "path": "LICENSE"}
+    }
+  ],
+  "out_of_scope": ["Publishing, tagging releases and changing repository settings: these remain human actions"]
+}

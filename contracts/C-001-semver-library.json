@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "C-001",
+  "title": "Semantic version parsing and precedence library",
+  "objective": "Implement examples/semver/semver.py: parse Semantic Versioning 2.0.0 strings, reject invalid ones, order versions by SemVer precedence and expose compare/sort on the command line, using only the Python standard library.",
+  "context": [
+    "examples/semver/README.md",
+    "examples/semver/tests/test_semver.py",
+    "AGENTS.md"
+  ],
+  "roles": {
+    "writer": "agent:implementation-session",
+    "reviewer": "human:alan"
+  },
+  "scope": {
+    "allowed_paths": ["examples/semver/semver.py"],
+    "forbidden_paths": ["examples/semver/tests/**", "contracts/**", ".github/**", "harness/**"]
+  },
+  "permissions": {
+    "allowed_commands": ["python"]
+  },
+  "dependencies": {
+    "policy": "standard library only; any new dependency requires a contract revision"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "Valid SemVer 2.0.0 strings parse into typed components and round-trip to the same text",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests", "-k", "TestAC1"], "timeout_s": 60, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-2",
+      "description": "Invalid input (leading zeros, missing parts, empty identifiers, non-ASCII digits, non-strings) raises ValueError",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests", "-k", "TestAC2"], "timeout_s": 60, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-3",
+      "description": "Precedence follows SemVer section 11, including numeric pre-release identifiers",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests", "-k", "TestAC3"], "timeout_s": 60, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-4",
+      "description": "Build metadata is ignored for precedence but kept for equality; sorting is stable",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests", "-k", "TestAC4"], "timeout_s": 60, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-5",
+      "description": "CLI compare/sort print results; invalid input and bad usage exit 2 with a message on stderr",
+      "check": {"type": "command", "argv": ["{python}", "-m", "unittest", "discover", "-s", "examples/semver/tests", "-k", "TestAC5"], "timeout_s": 60, "expect_output_regex": "Ran [1-9][0-9]* tests?"}
+    },
+    {
+      "id": "AC-6",
+      "description": "The implementation imports only approved standard-library modules",
+      "check": {"type": "python_imports", "paths": ["examples/semver/semver.py"], "allowed": ["__future__", "dataclasses", "functools", "re", "sys", "typing"]}
+    },
+    {
+      "id": "AC-7",
+      "description": "No credentials or secrets are present in the example",
+      "check": {"type": "secret_scan", "paths": ["examples/semver/**"]}
+    }
+  ],
+  "out_of_scope": [
+    "Version ranges and constraint expressions (for example ^1.2 or >=1.0 <2.0)",
+    "Accepting a leading 'v' prefix",
+    "Packaging the example for PyPI"
+  ]
+}
